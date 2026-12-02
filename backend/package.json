@@ -1,0 +1,31 @@
+{
+  "name": "patissiere-de-zoi-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "db:migrate": "node -e \"import('fs').then(async ({ default: fs }) => { const { pool } = await import('./src/config/database.js'); const files = fs.readdirSync('./src/db/migrations').sort(); for (const file of files) { const sql = fs.readFileSync('./src/db/migrations/' + file, 'utf8'); await pool.query(sql); console.log('Ran migration:', file); } await pool.end(); })\"",
+    "db:seed": "node src/db/seeds/dev.seed.js",
+    "test": "node --test tests/*.test.js",
+    "lint": "npx @biomejs/biome check ./src ./tests"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.1",
+    "pino": "^9.6.0",
+    "pino-http": "^10.3.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "nodemon": "^3.1.9"
+  }
+}
