@@ -1,4 +1,4 @@
-import { CheckCircle2, AlertCircle, X } from 'lucide-react';
+import { AlertCircle, CheckCircle2, X } from 'lucide-react';
 import { createContext, useCallback, useContext, useState } from 'react';
 
 const ToastContext = createContext(null);
@@ -24,10 +24,10 @@ export function ToastProvider({ children }) {
       {children}
       <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-2">
         {toasts.map((toast) => (
-          <div
+          <output
             key={toast.id}
-            className={`flex items-center gap-2.5 rounded-lg px-4 py-3 text-sm font-medium text-white shadow-lg ${
-              toast.type === 'error' ? 'bg-red-600' : 'bg-stone-900'
+            className={`flex animate-toast-in items-center gap-2.5 rounded-xl px-4 py-3 text-sm font-medium text-white shadow-elevated backdrop-blur-md ${
+              toast.type === 'error' ? 'bg-red-600/95' : 'bg-espresso-900/95'
             }`}
           >
             {toast.type === 'error' ? (
@@ -39,11 +39,12 @@ export function ToastProvider({ children }) {
             <button
               type="button"
               onClick={() => removeToast(toast.id)}
-              className="ml-2 opacity-75 hover:opacity-100"
+              className="ml-2 rounded-md p-0.5 opacity-75 transition-opacity hover:opacity-100"
+              aria-label="Dismiss notification"
             >
               <X className="h-4 w-4" />
             </button>
-          </div>
+          </output>
         ))}
       </div>
     </ToastContext.Provider>

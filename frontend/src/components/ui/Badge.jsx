@@ -1,11 +1,13 @@
 export function Badge({ children, variant = 'neutral' }) {
   const styles = {
-    neutral: 'bg-stone-100 text-stone-700',
-    success: 'bg-emerald-100 text-emerald-800',
-    warning: 'bg-amber-100 text-amber-800',
-    danger: 'bg-red-100 text-red-800',
-    info: 'bg-sky-100 text-sky-800',
-    purple: 'bg-purple-100 text-purple-800',
+    neutral:
+      'bg-cream-100 text-espresso-700 ring-1 ring-inset ring-cream-300/70',
+    success:
+      'bg-emerald-50 text-emerald-800 ring-1 ring-inset ring-emerald-600/20',
+    warning: 'bg-amber-50 text-amber-800 ring-1 ring-inset ring-amber-600/20',
+    danger: 'bg-red-50 text-red-800 ring-1 ring-inset ring-red-600/20',
+    info: 'bg-sky-50 text-sky-800 ring-1 ring-inset ring-sky-600/20',
+    purple: 'bg-purple-50 text-purple-800 ring-1 ring-inset ring-purple-600/20',
   };
 
   return (

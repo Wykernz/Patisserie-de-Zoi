@@ -1,7 +1,13 @@
 import { X } from 'lucide-react';
 import { useEffect } from 'react';
 
-export function Modal({ isOpen, onClose, title, children, maxWidth = 'max-w-lg' }) {
+export function Modal({
+  isOpen,
+  onClose,
+  title,
+  children,
+  maxWidth = 'max-w-lg',
+}) {
   useEffect(() => {
     function handleKeyDown(event) {
       if (event.key === 'Escape') {
@@ -18,14 +24,20 @@ export function Modal({ isOpen, onClose, title, children, maxWidth = 'max-w-lg' 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className={`w-full ${maxWidth} max-h-[90vh] overflow-y-auto rounded-xl bg-white shadow-xl`}>
-        <div className="flex items-center justify-between border-b border-stone-200 px-5 py-4">
-          <h3 className="text-base font-semibold text-stone-900">{title}</h3>
+    <dialog
+      open
+      className="fixed inset-0 z-50 m-0 flex h-full max-h-none w-full max-w-none animate-fade-in items-center justify-center bg-espresso-900/45 p-4 backdrop-blur-sm"
+      aria-label={title}
+    >
+      <div
+        className={`w-full ${maxWidth} max-h-[90vh] animate-scale-in overflow-y-auto rounded-2xl border border-cream-200 bg-[#FFFDF9] shadow-elevated`}
+      >
+        <div className="flex items-center justify-between border-b border-cream-200 px-5 py-4">
+          <h3 className="text-base font-semibold text-espresso-900">{title}</h3>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-stone-400 hover:bg-stone-100 hover:text-stone-600"
+            className="rounded-lg p-1.5 text-espresso-600 transition-colors hover:bg-cream-100 hover:text-espresso-900"
             aria-label="Close modal"
           >
             <X className="h-5 w-5" />
@@ -33,6 +45,6 @@ export function Modal({ isOpen, onClose, title, children, maxWidth = 'max-w-lg' 
         </div>
         <div className="p-5">{children}</div>
       </div>
-    </div>
+    </dialog>
   );
 }

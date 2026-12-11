@@ -7,7 +7,7 @@ const PERIOD_OPTIONS = [
 
 export function PeriodFilter({ value, onChange }) {
   return (
-    <div className="inline-flex rounded-lg border border-stone-200 bg-white p-1">
+    <div className="inline-flex rounded-xl border border-cream-200 bg-[#FFFDF9] p-1 shadow-soft">
       {PERIOD_OPTIONS.map((option) => {
         const isSelected = value === option.value;
         return (
@@ -15,10 +15,10 @@ export function PeriodFilter({ value, onChange }) {
             key={option.value}
             type="button"
             onClick={() => onChange(option.value)}
-            className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+            className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-200 active:scale-[0.97] ${
               isSelected
-                ? 'bg-bakery-600 text-white'
-                : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900'
+                ? 'bg-bakery-600 text-white shadow-sm'
+                : 'text-espresso-600 hover:bg-cream-100 hover:text-espresso-900'
             }`}
           >
             {option.label}
